@@ -115,6 +115,37 @@ table.cmp td.k{font-weight:800;white-space:nowrap}
 .oxygen-source{font-size:.86rem;color:#ccc7d9;margin-top:9px}
 #hypox details,#manifest details{border:1px solid #756b8c;border-radius:10px;background:#1c2034;padding:10px 14px;margin:10px 0}
 #hypox summary,#manifest summary{color:#f7d991;font-weight:750;cursor:pointer;min-height:32px}
+/* Focused oxygenation study sections with readable, shallow list indentation. */
+#hypox h2,#manifest h2{font-size:1.55rem;margin-bottom:12px}
+#hypox .oxygen-card,#manifest .oxygen-card{padding:14px 16px}
+#hypox .oxygen-card h3,#manifest .oxygen-card h3{font-size:1.2rem!important}
+#hypox .oxygen-cue{font-size:1.15rem;font-weight:800;color:#fff;margin:0 0 10px}
+#hypox .oxygen-card ul,#manifest .oxygen-card ul,#hypox details ul,#manifest details ul{
+  margin:8px 0;padding-inline-start:1.25em;line-height:1.65;list-style-position:outside
+}
+#hypox li,#manifest li{padding-inline-start:3px;margin-block:6px}
+#hypox li::marker,#manifest li::marker{color:#f0d18a}
+#hypox li ul,#manifest li ul{margin:5px 0 10px;padding-inline-start:1.2em;list-style-type:circle}
+#hypox .oxygen-jump{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+#hypox .oxygen-jump a{display:inline-flex;align-items:center;min-height:44px;padding:8px 12px;color:#f6e6b8;background:#242b3e;border:1px solid #6b6685;border-radius:9px;font-weight:750;text-decoration:none;overflow-wrap:anywhere}
+#hypox .oxygen-jump a:focus-visible,#hypox summary:focus-visible,#manifest summary:focus-visible{outline:3px solid #f3ce83;outline-offset:3px}
+.oxygen-memory{margin:14px auto 18px;max-width:720px;padding:9px;background:#101523;border:1px solid #82704e;border-radius:15px}
+.oxygen-memory img{display:block;width:100%;height:auto;border-radius:8px}
+.oxygen-memory figcaption{padding:8px 4px 2px;color:#ddd7e9;line-height:1.55}
+.oxygen-memory a{color:#b7dced}
+.oxygen-tests{border:1px solid #58788a;border-radius:12px;padding:13px 16px;background:#172c3d;margin:12px 0}
+.oxygen-tests h3{color:#b9e9eb;margin-top:0!important}
+.oxygen-first{background:#482039;border-left:5px solid #f1a7bc;border-radius:10px;padding:13px 15px;margin:12px 0;line-height:1.6}
+.oxygen-first strong{color:#ffe3e7}
+.oxygen-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px;list-style:none!important;padding:0!important;counter-reset:oxygen-step}
+.oxygen-steps>li{counter-increment:oxygen-step;background:#243344;border:1px solid #537780;border-radius:10px;padding:12px 14px!important;margin:0!important}
+.oxygen-steps>li::before{content:counter(oxygen-step) ". ";font-weight:900;color:#f7d991}
+.oxygen-steps>li strong{color:#b8eee6}
+.oxygen-steps>li ul{margin-top:6px!important}
+.oxygen-practice{background:#242039;border:1px solid #6f638c;border-radius:12px;padding:12px 14px;margin:12px 0}
+.oxygen-practice h3{color:#f0d18a;margin-top:0!important}
+#hypox .oxygen-practice details{background:#1a1b2c}
+@media(max-width:420px){#hypox .oxygen-card,#manifest .oxygen-card{padding:12px}#hypox .oxygen-card ul,#manifest .oxygen-card ul,#hypox details ul,#manifest details ul{padding-inline-start:1.1em}}
 </style><style id="skimCSS">
 #skimBtn{position:fixed;left:12px;bottom:12px;z-index:9000; display:flex;align-items:center;gap:8px; background:rgba(157,92,255,.92);border:1px solid rgba(255,255,255,.45);color:#fff; border-radius:14px;padding:11px 14px;cursor:pointer; font:800 .95rem 'Segoe UI',system-ui,sans-serif; box-shadow:0 6px 20px rgba(0,0,0,.45);backdrop-filter:blur(6px); max-width:calc(100vw - 24px)}
 #skimBtn:hover{background:rgba(157,92,255,1)}
@@ -254,42 +285,77 @@ sub,sup{font-size:.75rem} /* keep the fixed Home/ABSN cluster from sitting on to
 </div> <!-- ===================== HYPOXIA VS HYPOXEMIA ===================== -->
 <div class="card" style="--jewel:var(--garnet)" id="hypox">
 <h2>Hypoxia vs hypoxemia 🩸</h2>
-<p><mark>Hypox<strong>emia</strong> = blood. Hypoxia = tissues.</mark> Either can be serious. Tissue oxygen deprivation can occur with a normal pulse ox.</p>
+<nav class="oxygen-jump" aria-label="Oxygenation study sections">
+  <a href="#manifest" aria-label="Manifestations and warning signs">⚠️ Signs</a>
+  <a href="#oxygen-nursing-actions" aria-label="Priority nursing interventions">🩺 Actions</a>
+  <a href="#oxygen-practice" aria-label="Quick recall practice">🎯 Practice</a>
+</nav>
 <div class="oxygen-compare">
   <article class="oxygen-card" style="--oxygen-accent:#8fbaf1">
     <h3>🩸 Hypoxemia</h3>
-    <p><b>Too little oxygen in arterial blood.</b></p>
-    <h4>🔍 Recognize it</h4>
-    <ul><li><span class="fill">Low PaO₂ on an arterial blood gas (ABG).</span></li><li>Low SpO₂ often accompanies it.</li><li>Possible shortness of breath, fast breathing, fast heart rate or restlessness.</li></ul>
-    <h4>What causes it?</h4>
-    <p>Pneumonia, pulmonary edema, pulmonary embolism, atelectasis, COPD, ARDS, pneumothorax or inadequate ventilation.</p>
-    <h4>🩺 Nursing interventions</h4>
-    <ul><li>Assess airway, breathing effort, SpO₂ and mental status.</li><li>Position upright if tolerated; administer oxygen to the prescribed or emergency target.</li><li>Support ventilation when breathing is inadequate and treat the cause.</li></ul>
-    <p><b>Reference values:</b> PaO₂ commonly 80–100 mmHg in a healthy adult at sea level. SpO₂ commonly 95–100%; treatment targets may differ.</p>
+    <p class="oxygen-cue">Low oxygen in the <mark>BLOOD</mark></p>
+    <ul>
+      <li><b>Key clue:</b> <span class="fill">Low arterial oxygen pressure (PaO₂).</span></li>
+      <li><b>Check:</b> arterial blood gas (ABG) &amp; pulse ox (SpO₂).</li>
+      <li><b>Example:</b> pneumonia with SpO₂ 84%.</li>
+      <li><b>Priority:</b> support airway, breathing and oxygenation.</li>
+    </ul>
   </article>
   <article class="oxygen-card" style="--oxygen-accent:#e39aa9">
     <h3>🧠 Hypoxia</h3>
-    <p><b>Too little oxygen reaching or being used by tissues.</b></p>
-    <h4>🔍 Recognize it</h4>
-    <ul><li><span class="fill">Restlessness, altered mental status, fast heart rate or respiratory distress.</span></li><li>Cool or mottled skin, poor perfusion, or elevated lactate may indicate impaired delivery.</li><li><b>SpO₂ may be normal.</b></li></ul>
-    <h4>What causes it?</h4>
-    <p>Hypoxemia, anemia, hemorrhage, shock, heart failure, carbon monoxide poisoning, severe sepsis or impaired cellular oxygen use (e.g., cyanide).</p>
-    <h4>🩺 Nursing interventions</h4>
-    <ul><li>Assess airway, breathing, circulation, mental status and perfusion.</li><li>Support oxygenation and ventilation as indicated.</li><li>Identify and treat the cause: control bleeding, restore circulation, or prepare prescribed therapy for anemia or poisoning.</li></ul>
+    <p class="oxygen-cue">Low oxygen available to <mark>TISSUES</mark></p>
+    <ul>
+      <li><b>Key clue:</b> <span class="fill">Tissues receive or use too little oxygen.</span></li>
+      <li><b>Check:</b> mental status, breathing and circulation.</li>
+      <li><b>Example:</b> severe anemia with SpO₂ 98%.</li>
+      <li><b>Priority:</b> support oxygen delivery and treat the cause.</li>
+    </ul>
   </article>
 </div>
-<div class="oxygen-action">
-  <h3>🎯 NCLEX examples</h3>
-  <p><b>Pneumonia, SpO₂ 84%</b> &rarr; suspect hypoxemia and assess for tissue hypoxia.</p>
-  <p><b>Severe anemia, SpO₂ 98%</b> &rarr; oxygen saturation may look reassuring even when there is too little hemoglobin to deliver adequate oxygen.</p>
-  <details><summary>Why this happens</summary><p>SpO₂ estimates the proportion of hemoglobin carrying oxygen. Oxygen delivery also depends on how much hemoglobin exists and how well blood reaches the tissues. Low oxygen tension can cause tissue hypoxia; low hemoglobin, poor perfusion and impaired cellular oxygen use can also cause it.</p></details>
+<p class="oxygen-first"><strong>🎯 Exam clue:</strong> A normal pulse ox can occur with tissue hypoxia. Check the patient, especially when anemia, shock or poisoning is present.</p>
+<figure class="oxygen-memory">
+  <a href="assets/nur198-visuals/NUR198-M04-hypoxia-hypoxemia-memory.png"><img src="assets/nur198-visuals/NUR198-M04-hypoxia-hypoxemia-memory.png" width="1536" height="1024" alt="Two jewel-toned memory pictures. Hypoxemia: low oxygen in arterial blood, with lungs and a blood sample symbol. Hypoxia: low oxygen in tissues, with reduced delivery to tissue cells." loading="lazy"></a>
+  <figcaption><b>Study Hub original &middot; Blood versus tissues.</b> Blue dots symbolize oxygen, and the narrowed vessel symbolizes reduced delivery. The ABG symbol represents measuring arterial oxygen. <a href="assets/nur198-visuals/NUR198-M04-hypoxia-hypoxemia-memory.png">Open full-size memory picture</a></figcaption>
+</figure>
+<div class="oxygen-tests">
+  <h3>🧪 What the numbers mean</h3>
+  <ul>
+    <li><b>PaO₂:</b> typically 80–100 mmHg in a healthy adult at sea level.
+      <ul><li>Measures arterial oxygen pressure.</li></ul>
+    </li>
+    <li><b>SpO₂:</b> commonly 95–100% in a healthy adult.
+      <ul><li>Estimates the percent of hemoglobin carrying oxygen.</li><li>Use the prescribed oxygen target for the individual patient.</li></ul>
+    </li>
+  </ul>
 </div>
-<p class="oxygen-warning"><strong>🚨 Carbon monoxide:</strong> a standard pulse oximeter can report a falsely reassuring saturation. In suspected exposure, activate emergency care, give high-concentration oxygen per protocol and obtain co-oximetry as indicated.</p>
-<div class="oxygen-visuals">
-  <figure><a href="../ABSN-Study-Hub/img/simplenursing/sn-006-hypoxia-o2-devices.webp"><img src="../ABSN-Study-Hub/img/simplenursing/sn-006-hypoxia-o2-devices.webp" alt="Simple Nursing original hypoxia and oxygen delivery devices handout" loading="lazy"></a><figcaption>Simple Nursing original &middot; Hypoxia &amp; O₂ devices. <a href="../ABSN-Study-Hub/img/simplenursing/sn-006-hypoxia-o2-devices.webp">Open full-size handout</a> &middot; <a href="https://drive.google.com/file/d/10-QCal84vsT7fef4dAGHTrnKsNr_ouNK/view">Original PDF</a></figcaption></figure>
-  <figure><a href="assets/nur198-visuals/NUR198-M04-Breathing-Three-Jobs.webp"><img src="assets/nur198-visuals/NUR198-M04-Breathing-Three-Jobs.webp" alt="Illustrated memory visual of breathing, blood oxygen and tissue oxygen delivery" loading="lazy"></a><figcaption>Study Hub original &middot; Breathing's three jobs. <a href="assets/nur198-visuals/NUR198-M04-Breathing-Three-Jobs.webp">Open full-size memory picture</a></figcaption></figure>
+<details><summary>Why it happens &middot; causes and common examples</summary>
+  <ul>
+    <li><b>Hypoxemia:</b> oxygen transfer into arterial blood is impaired.
+      <ul><li>Pneumonia, pulmonary edema, atelectasis, acute respiratory distress syndrome (ARDS).</li><li>Chronic obstructive pulmonary disease (COPD), pulmonary embolism, pneumothorax or inadequate ventilation.</li></ul>
+    </li>
+    <li><b>Hypoxia:</b> oxygen delivery or cellular use is impaired.
+      <ul><li>Low arterial oxygen (hypoxemia).</li><li>Too little hemoglobin (anemia, hemorrhage) or carbon monoxide poisoning.</li><li>Poor blood flow (shock, heart failure, severe sepsis).</li><li>Impaired cellular oxygen use (cyanide poisoning).</li></ul>
+    </li>
+  </ul>
+</details>
+<details><summary>Safety exception &middot; carbon monoxide poisoning</summary>
+  <ul><li>A conventional pulse oximeter can appear falsely reassuring.</li><li>Suspected exposure requires urgent care, high-concentration oxygen per protocol and appropriate co-oximetry testing.</li></ul>
+  <p class="oxygen-source"><a href="https://www.cdc.gov/carbon-monoxide/hcp/clinical-guidance/">CDC guidance</a></p>
+</details>
+<div class="oxygen-practice" id="oxygen-practice">
+  <h3>🎯 Quick recall</h3>
+  <p><b>A nurse sees SpO₂ 98% in a patient with severe anemia. Can the patient still have tissue hypoxia?</b></p>
+  <details><summary>Reveal answer</summary><p>Yes. The hemoglobin that is present may be well saturated, but the total amount carrying oxygen may be inadequate for tissue needs.</p></details>
+  <p><b>Which term means low arterial oxygen pressure (PaO₂)?</b></p>
+  <details><summary>Reveal answer</summary><p>Hypoxemia. Think “emia” for blood.</p></details>
 </div>
-<p class="oxygen-source"><a href="#manifest">Next: manifestations and immediate nursing interventions</a> &middot; <a href="https://www.ncbi.nlm.nih.gov/books/NBK482316/">Hypoxia and Hypoxemia</a> &middot; <a href="https://www.cdc.gov/carbon-monoxide/hcp/clinical-guidance/">CDC carbon monoxide guidance</a></p>
+<details><summary>📚 Additional illustrated references</summary>
+  <div class="oxygen-visuals">
+    <figure><a href="../ABSN-Study-Hub/img/simplenursing/sn-006-hypoxia-o2-devices.webp"><img src="../ABSN-Study-Hub/img/simplenursing/sn-006-hypoxia-o2-devices.webp" alt="Simple Nursing original hypoxia and oxygen delivery devices handout" width="537" height="760" loading="lazy"></a><figcaption>Simple Nursing original &middot; Hypoxia &amp; O₂ devices. <a href="../ABSN-Study-Hub/img/simplenursing/sn-006-hypoxia-o2-devices.webp">Open full-size handout</a> &middot; <a href="https://drive.google.com/file/d/10-QCal84vsT7fef4dAGHTrnKsNr_ouNK/view">Original PDF</a></figcaption></figure>
+    <figure><a href="assets/nur198-visuals/NUR198-M04-Breathing-Three-Jobs.webp"><img src="assets/nur198-visuals/NUR198-M04-Breathing-Three-Jobs.webp" alt="Illustrated memory visual of breathing, blood oxygen and tissue oxygen delivery" loading="lazy"></a><figcaption>Study Hub original &middot; Breathing's three jobs. <a href="assets/nur198-visuals/NUR198-M04-Breathing-Three-Jobs.webp">Open full-size memory picture</a></figcaption></figure>
+  </div>
+</details>
+<p class="oxygen-source"><a href="#manifest">Next: manifestations and actions</a> &middot; <a href="https://www.ncbi.nlm.nih.gov/books/NBK482316/">Hypoxia and Hypoxemia</a></p>
 </div> <!-- ===================== NCLEX CLINICAL JUDGMENT THINKING ===================== -->
 <div class="card" style="--jewel:var(--amethyst)" id="judgment">
 <h2>NCLEX Clinical Judgment Thinking 🧠</h2>
@@ -305,24 +371,61 @@ sub,sup{font-size:.75rem} /* keep the fixed Home/ABSN cluster from sitting on to
 </div> <!-- ===================== MANIFESTATIONS OF HYPOXIA ===================== -->
 <div class="card" style="--jewel:var(--ruby)" id="manifest">
 <h2>Manifestations &amp; nursing interventions 🚨</h2>
-<p><mark>Recognize changes early. Assess and intervene before respiratory failure.</mark> Signs can overlap and may appear in a different order.</p>
+<p class="oxygen-first"><strong>🚨 First priority:</strong> if breathing is severely impaired, consciousness is declining, or the patient is unstable, stay with the patient, activate emergency help and support ABCs (airway, breathing, circulation).</p>
 <div class="oxygen-compare">
   <article class="oxygen-card" style="--oxygen-accent:#edc77a">
     <h3>⚠️ Early warning signs</h3>
-    <ul><li><span class="fill">Restlessness, anxiety or new irritability</span></li><li>Increased respiratory rate or work of breathing</li><li>Increased heart rate, possible mild hypertension</li><li>Dyspnea or pallor</li></ul>
-    <p><b>Action:</b> assess immediately. Check airway, breathing, mental status, oxygenation and vital trends.</p>
+    <ul>
+      <li><b>🧠 Brain:</b> <span class="fill">Restlessness, anxiety, irritability.</span></li>
+      <li><b>🫁 Breathing:</b> fast or labored, shortness of breath.</li>
+      <li><b>🫀 Circulation:</b> fast heart rate, possible mild hypertension or pallor.</li>
+    </ul>
+    <p><mark>Act now:</mark> assess oxygenation, ventilation and vital trends.</p>
   </article>
   <article class="oxygen-card" style="--oxygen-accent:#e88ea9">
     <h3>🚨 Severe or late signs</h3>
-    <ul><li><span class="fill">Worsening confusion, drowsiness or decreased consciousness</span></li><li>Cyanosis, hypotension or bradycardia</li><li>Dysrhythmias, cool clammy skin</li><li>Exhaustion, shallow/ineffective breathing</li></ul>
-    <p><b>Action:</b> activate emergency assistance, support airway, breathing and circulation, and provide oxygen/ventilation as indicated.</p>
+    <ul>
+      <li><b>🧠 Brain:</b> <span class="fill">Confusion, drowsiness, decreased consciousness.</span></li>
+      <li><b>🫁 Breathing:</b> exhaustion, shallow or ineffective breathing, cyanosis.</li>
+      <li><b>🫀 Circulation:</b> hypotension, bradycardia, dysrhythmias, cool clammy skin.</li>
+    </ul>
+    <p><mark>Emergency:</mark> activate help and support airway, breathing and circulation.</p>
   </article>
 </div>
-<div class="oxygen-action">
-  <h3>🩺 Nursing interventions &mdash; in order of assessment and response</h3>
-  <ol><li><b>Assess ABCs.</b> Stay with a deteriorating patient. Assess airway patency, breath sounds, effort, SpO₂, mental status and circulation.</li><li><b>Position and support.</b> Elevate head of bed when appropriate. Clear secretions if indicated and administer oxygen according to protocol or orders.</li><li><b>Escalate promptly.</b> Call rapid response for new severe distress, deteriorating consciousness or inadequate oxygenation/ventilation. Assist ventilation if needed.</li><li><b>Address the cause.</b> Collaborate with respiratory therapy and the provider. Obtain indicated testing and administer prescribed treatments.</li><li><b>Reassess.</b> Respiratory rate and effort, SpO₂, mental status, breath sounds and perfusion. Document the response.</li></ol>
+<p class="oxygen-source">Signs can overlap, and their order varies by patient.</p>
+<div class="oxygen-action" id="oxygen-nursing-actions">
+  <h3>🩺 Nursing interventions</h3>
+  <ol class="oxygen-steps">
+    <li><strong>Assess ABCs.</strong>
+      <ul><li>Airway, breathing effort and breath sounds.</li><li>SpO₂, mental status and circulation.</li></ul>
+    </li>
+    <li><strong>Position &amp; support.</strong>
+      <ul><li>Elevate head of bed if tolerated.</li><li>Clear secretions if indicated; administer ordered or emergency oxygen.</li><li>Assist ventilation when breathing is inadequate.</li></ul>
+    </li>
+    <li><strong>Escalate when needed.</strong>
+      <ul><li>Activate rapid response immediately for severe deterioration.</li><li>Stay with the patient.</li></ul>
+    </li>
+    <li><strong>Treat the cause.</strong>
+      <ul><li>Collaborate with respiratory therapy and the provider.</li><li>Obtain indicated tests and administer prescribed treatments.</li><li>For poor delivery, address bleeding, anemia or impaired perfusion as appropriate.</li></ul>
+    </li>
+    <li><strong>Reassess and document.</strong>
+      <ul><li>Breathing, SpO₂, mental status and perfusion.</li><li>Record response to the intervention.</li></ul>
+    </li>
+  </ol>
 </div>
-<details><summary>Why these signs occur</summary><ul class="blanks"><li><b>Tachycardia:</b> <span class="fill">the heart may beat faster to help preserve oxygen delivery (cardiac output = heart rate × stroke volume).</span></li><li><b>Tachypnea:</b> <span class="fill">respiratory chemoreceptors can increase breathing during hypoxemia or elevated CO₂. Fatigue or ventilatory failure may later reduce effort.</span></li><li><b>Restlessness:</b> <span class="fill">the brain is sensitive to reduced oxygen delivery, and behavior or attention may change.</span></li></ul></details>
+<details><summary>Why these signs occur</summary>
+  <ul>
+    <li><b>Tachycardia (fast heart rate)</b>
+      <ul><li><span class="fill">The heart may beat faster to help preserve oxygen delivery (cardiac output = heart rate × stroke volume).</span></li></ul>
+    </li>
+    <li><b>Tachypnea (fast breathing)</b>
+      <ul><li><span class="fill">Chemoreceptors can increase breathing during hypoxemia or elevated carbon dioxide (CO₂).</span></li><li>Fatigue or ventilatory failure may later reduce effort.</li></ul>
+    </li>
+    <li><b>Restlessness</b>
+      <ul><li><span class="fill">The brain is sensitive to reduced oxygen delivery, and behavior or attention may change.</span></li></ul>
+    </li>
+  </ul>
+</details>
 <p class="oxygen-warning"><strong>NCLEX clue:</strong> New agitation or restlessness may signal hypoxia. Assess oxygenation and ventilation before assuming anxiety or administering a sedative.</p>
 <p class="oxygen-source"><a href="https://www.ncbi.nlm.nih.gov/books/NBK591819/">Open RN &middot; Oxygenation and nursing interventions</a></p>
 </div> <!-- ===================== WORK OF BREATHING ===================== -->
