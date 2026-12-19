@@ -63,6 +63,40 @@ table.cmp td.k{font-weight:800;white-space:nowrap}
 .toc a{text-decoration:none;color:#fff;background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.32); border-radius:999px;padding:6px 13px;font-size:0.82rem;font-weight:700}
 .toc a:hover{background:rgba(0,0,0,.55)}
 @media(max-width:620px){body{padding:14px 10px 40px}}
+/* Upper-airway disorder study cards */
+#disorders{background:#141525;border-left-color:#53c5bc;color:#f6f4ff}
+#disorders h2{font-size:1.55rem;margin-bottom:10px}
+#disorders .uri-jump{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 20px}
+#disorders .uri-jump a{display:inline-flex;align-items:center;min-height:44px;padding:8px 13px;border:1px solid #6a6482;border-radius:10px;background:#27233b;color:#f4eaff;font-weight:750;text-decoration:none}
+#disorders .uri-jump a:hover,#disorders a:focus-visible{outline:2px solid #f1cf82;outline-offset:3px}
+#disorders .uri-study{min-width:0;background:#1b2032;border:1px solid #535b75;border-left:5px solid var(--uri-accent,#72caba);border-radius:15px;padding:clamp(13px,3vw,24px);margin:16px 0;scroll-margin-top:100px}
+#disorders .uri-study h3{font-size:1.25rem;color:#fff;margin:0 0 7px}
+#disorders .uri-cue{color:#f1d693;font-weight:750;font-size:1rem;margin-bottom:14px}
+#disorders .uri-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,240px);gap:18px;align-items:start}
+#disorders .uri-body.uri-no-image{grid-template-columns:minmax(0,1fr)}
+#disorders .uri-facts{display:grid;gap:10px;margin:0}
+#disorders .uri-facts>div{background:#252b40;border-radius:10px;padding:11px 13px}
+#disorders .uri-facts dt{font-weight:850;color:#a6e4da;font-size:.95rem;margin-bottom:3px}
+#disorders .uri-facts dd{margin:0;line-height:1.6}
+#disorders .uri-facts ul{font-size:inherit;margin:0;padding-left:20px}
+#disorders .uri-alert{background:#482039;border:1px solid #d989a8;border-radius:11px;padding:13px 15px;margin:0 0 13px;color:#fff}
+#disorders .uri-alert strong{color:#ffe0e9}
+#disorders .uri-art{margin:0;padding:9px;border:1px solid #585675;border-radius:10px;background:#111626}
+#disorders .uri-art img{display:block;max-width:100%;width:auto;height:auto;margin:auto;border-radius:6px}
+#disorders .uri-art figcaption{margin-top:8px;font-size:.85rem;color:#dbdaea}
+#disorders .uri-art a,#disorders .uri-source,#disorders .uri-source a{color:#b7dced;overflow-wrap:anywhere}
+#disorders .uri-study details{margin-top:13px;padding:11px 13px;border:1px solid #656078;border-radius:10px;background:#1a1d30}
+#disorders .uri-study summary{cursor:pointer;font-weight:750;color:#f3d38f;min-height:32px}
+#disorders .uri-study details ul{margin-top:9px}
+#disorders .uri-source{font-size:.85rem;margin:12px 0 0}
+#disorders .uri-memory{display:flex;gap:14px;align-items:center;background:#27223a;border-radius:10px;padding:12px;color:#f6e3ad;margin:12px 0 0}
+#disorders .uri-memory span[aria-hidden]{font-size:2rem}
+#disorders .uri-complications{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px;margin-top:12px}
+#disorders .uri-complications div{padding:12px;border-radius:10px;background:#252b40}
+#disorders .uri-complications strong{display:block;color:#f1d693;margin-bottom:4px}
+#disorders .uri-reference-pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin-top:14px}
+#disorders .uri-reference-pair .uri-art img{max-height:430px;object-fit:contain}
+@media(max-width:620px){#disorders .uri-body{grid-template-columns:minmax(0,1fr)}#disorders .uri-art{max-width:340px}#disorders .uri-reference-pair .uri-art{max-width:none}}
 </style><style id="skimCSS">
 #skimBtn{position:fixed;left:12px;bottom:12px;z-index:9000; display:flex;align-items:center;gap:8px; background:rgba(157,92,255,.92);border:1px solid rgba(255,255,255,.45);color:#fff; border-radius:14px;padding:11px 14px;cursor:pointer; font:800 .95rem 'Segoe UI',system-ui,sans-serif; box-shadow:0 6px 20px rgba(0,0,0,.45);backdrop-filter:blur(6px); max-width:calc(100vw - 24px)}
 #skimBtn:hover{background:rgba(157,92,255,1)}
@@ -267,28 +301,97 @@ sub,sup{font-size:.75rem} /* keep the fixed Home/ABSN cluster from sitting on to
 <p><span class="never">Never make a patient with suspected epiglottitis or a threatened airway lie flat, and never put a tongue blade or anything else into the throat to "get a better look" &mdash; that can trigger complete obstruction. Keep them upright and calm, and get the airway team.</span></p>
 </div> <!-- ===================== INDIVIDUAL DISORDERS ===================== -->
 <div class="card" style="--jewel:var(--teal)" id="disorders">
-<h2>The Individual URI Disorders 👃</h2> <h3>Rhinitis / Rhinosinusitis</h3>
-<ul class="blanks"> <li><b>Expected findings:</b> <span class="fill">Nasal congestion and rhinorrhea, sneezing, postnasal drip, facial pain and pressure over the cheeks or forehead that is worse when bending forward, headache, reduced sense of smell, tooth pain in the upper molars, low-grade fever</span></li> <li><b>Why does sinus pressure occur?</b> <span class="fill">Inflamed, swollen mucosa blocks the narrow sinus openings, so the mucus the sinus keeps producing cannot drain. <i>A sinus is a fixed bony box &mdash; trapped fluid in a space that cannot expand becomes pressure.</i> Leaning forward increases it because the fluid shifts against the blocked opening.</span></li> <li><b>What relieves it:</b> <span class="fill">Warm compresses, saline irrigation, humidity, hydration, upright rest, analgesics; a short course of decongestant. Antibiotics only for the bacterial picture &mdash; over 10 days without improvement, or a clear worsening after getting better.</span></li> <li><b>Allergic vs infectious:</b> <span class="fill">Allergic rhinitis itches, comes with sneezing fits and clear watery discharge, and has no fever; infectious rhinitis brings body aches, fever, and thicker discharge that resolves in about a week.</span></li>
-</ul> <h3>Pharyngitis</h3>
-<ul class="blanks"> <li><b>Expected findings:</b> <span class="fill">Sore throat, pain on swallowing, red and inflamed pharynx, possible fever and malaise, tender cervical nodes</span></li> <li><b>Findings concerning for strep:</b> <span class="fill">Fever over about 101&deg;F (38.3&deg;C), tonsillar exudate (white patches), tender swollen anterior cervical lymph nodes, and <b>the absence of cough</b>. A cough and a runny nose point AWAY from strep and toward a virus.</span></li> <li><b>Why it matters to treat strep:</b> <span class="fill">Untreated group A strep can lead to acute rheumatic fever (heart valve damage), post-streptococcal glomerulonephritis, and peritonsillar abscess. Confirm with a rapid antigen test or throat culture, then treat &mdash; penicillin or amoxicillin for 10 full days, or a macrolide if penicillin-allergic. <i>Teach her to finish the whole course even though she will feel better in 2 days.</i></span></li>
-</ul> <h3>Peritonsillar Abscess</h3>
-<p><b>Concerning findings:</b> drooling &middot; muffled voice &middot; difficulty swallowing &middot; trismus. <span class="fill">Add: severe unilateral throat pain, the uvula deviated away from the swollen side, high fever, and a patient who will not lie back.</span></p>
-<ul class="blanks"> <li><b>Why is drooling concerning?</b> <span class="fill"><b>It means the patient can no longer swallow their own saliva &mdash; the airway is being threatened.</b> <i>Because swallowing is a protective reflex that requires an open, coordinated upper airway; when saliva runs out of the mouth instead, obstruction is close.</i> Drooling is an airway sign, not a comfort problem.</span></li> <li><b>Nursing priority:</b> <span class="fill">Keep them upright and calm, NPO, suction and emergency airway equipment at the bedside, oxygen ready, and notify the provider immediately &mdash; this needs drainage plus IV antibiotics.</span></li>
-</ul> <h3>Laryngitis</h3>
-<ul class="blanks"> <li><b>Main manifestation:</b> <span class="fill"><b>Hoarseness</b>, or total loss of the voice, from inflamed and swollen vocal cords</span></li> <li><b>Teaching:</b> <span class="fill">It is usually viral and self-limiting over about a week. Rest the voice completely and let the swelling resolve; if hoarseness outlasts 2 weeks, it needs to be evaluated for something other than infection.</span></li> <li><b>Avoid:</b> <span class="fill">Talking &mdash; and specifically <b>whispering</b>, which strains the cords MORE than quiet normal speech; also smoking and secondhand smoke, alcohol, caffeine, throat clearing, and dry air</span></li> <li><b>Encourage:</b> <span class="fill">Voice rest, humidified air, warm fluids and generous hydration, saline gargles, and writing or texting instead of talking</span></li>
-</ul> <h3>URI Complications &mdash; why each one happens</h3>
-<table class="cmp">
-<thead><tr><th>Complication</th><th>How the URI gets there</th></tr></thead>
-<tbody>
-<tr><td class="k">Airway obstruction</td><td><span class="fill">Swelling in a narrow, non-expanding upper airway &mdash; the emergency of this module</span></td></tr>
-<tr><td class="k">Sepsis</td><td><span class="fill">Bacteria from a tonsillar or sinus infection enter the bloodstream &mdash; watch for fever with tachycardia, hypotension, and confusion</span></td></tr>
-<tr><td class="k">Meningitis</td><td><span class="fill">Sinus infection spreads through thin bone into the CNS &mdash; stiff neck, photophobia, severe headache, high fever</span></td></tr>
-<tr><td class="k">Dysphagia</td><td><span class="fill">Pain and swelling make swallowing unsafe &rarr; poor intake, dehydration, and aspiration risk</span></td></tr>
-<tr><td class="k">Cellulitis</td><td><span class="fill">Infection spreads into surrounding soft tissue or the orbit &mdash; periorbital swelling and redness is an urgent referral</span></td></tr>
-<tr><td class="k">Rebound congestion</td><td><span class="fill">Rhinitis medicamentosa &mdash; topical decongestant sprays (oxymetazoline, phenylephrine) used beyond <b>3 days</b>. The vessels dilate wider than before when the drug wears off, so she feels more congested and uses more spray.</span></td></tr>
-</tbody>
-</table>
-<p><span class="never">Never let a patient keep using a nasal decongestant spray "because it is the only thing that works." Three days, then stop &mdash; saline and humidity after that.</span></p>
+<h2>Upper respiratory disorders 👃</h2>
+<p>Choose one disorder at a time. Start with the key clue, then review nursing care and teaching.</p>
+<nav class="uri-jump" aria-label="Choose an upper respiratory disorder">
+  <a href="#rhinosinusitis">👃 Rhinitis &amp; sinusitis</a>
+  <a href="#pharyngitis">🦠 Pharyngitis</a>
+  <a href="#tonsillitis-abscess">🚨 Tonsillitis &amp; abscess</a>
+  <a href="#laryngitis">🎙️ Laryngitis</a>
+  <a href="#uri-complications">⚠️ Complications</a>
+</nav>
+<p class="uri-alert"><strong>🚨 Airway first.</strong> New stridor, drooling with inability to swallow, or worsening breathing difficulty requires urgent help.</p>
+
+<article class="uri-study" id="rhinosinusitis" style="--uri-accent:#72caba">
+  <h3>👃 Rhinitis &amp; rhinosinusitis</h3>
+  <p class="uri-cue">Memory cue &bull; Stuffy nose + face pressure (especially bending forward).</p>
+  <div class="uri-body">
+    <dl class="uri-facts">
+      <div><dt>What it is</dt><dd>Rhinitis = inflamed nasal lining. Rhinosinusitis also involves the sinuses.</dd></div>
+      <div><dt>🔍 Recognize it</dt><dd><ul><li><span class="fill">Itchy nose, sneezing and watery drainage suggest allergy.</span></li><li><span class="fill">Facial pressure, congestion, postnasal drip and reduced smell suggest rhinosinusitis.</span></li></ul></dd></div>
+      <div><dt>🩺 Nursing care</dt><dd><span class="fill">Warm compresses, saline rinses, humidity, hydration, upright position and prescribed pain relief.</span></dd></div>
+      <div><dt>📚 Teach</dt><dd>Limit topical decongestant sprays such as oxymetazoline to <b>3 days</b>. Seek evaluation for persistent or worsening symptoms.</dd></div>
+    </dl>
+    <figure class="uri-art"><a href="assets/disease-map-pictures/uri-sinusitis.svg"><img src="assets/disease-map-pictures/uri-sinusitis.svg" alt="Swollen nasal lining blocks sinus drainage." width="640" height="260" loading="lazy"></a><figcaption>Study Hub original &middot; Blocked drainage. <a href="assets/disease-map-pictures/uri-sinusitis.svg">Open full-size visual</a></figcaption></figure>
+  </div>
+  <details><summary>Why it happens and bacterial infection clues</summary>
+    <ul><li>Swelling blocks sinus openings. Trapped mucus creates pressure in a fixed bony cavity.</li><li>Infectious rhinitis may cause aches, fever and thicker drainage. Facial pain may extend to the forehead, cheeks or upper teeth, with headache or fever.</li><li>Suspect bacterial sinusitis with symptoms lasting longer than 10 days without improvement, worsening after initial recovery, or severe symptoms (fever at least 102°F plus purulent drainage or facial pain for 3–4 days). The clinician determines whether antibiotics are indicated.</li><li>For nasal irrigation, use sterile, distilled, or previously boiled and cooled water.</li></ul>
+  </details>
+  <p class="uri-source"><a href="https://www.cdc.gov/sinus-infection/about/">CDC &middot; Sinus infection</a> &middot; <a href="../ABSN-Study-Hub/pediatric-visuals/allergic-rhinitis.html">Allergic rhinitis memory picture</a></p>
+</article>
+
+<article class="uri-study" id="pharyngitis" style="--uri-accent:#af98ed">
+  <h3>🦠 Pharyngitis (sore throat)</h3>
+  <p class="uri-cue">Memory cue &bull; Pain with swallowing. Fever + white patches + no cough raises suspicion for strep.</p>
+  <div class="uri-body">
+    <dl class="uri-facts">
+      <div><dt>What it is</dt><dd>Inflammation of the pharynx (back of the throat).</dd></div>
+      <div><dt>🔍 Recognize it</dt><dd><ul><li><span class="fill">Viral clues: cough, runny nose, hoarseness.</span></li><li><span class="fill">Strep clues: fever, tonsillar exudate, tender anterior cervical nodes and absence of cough.</span></li></ul></dd></div>
+      <div><dt>🩺 Nursing care</dt><dd>Assess ability to swallow. Provide fluids and comfort measures if safe. Assist with strep testing if indicated.</dd></div>
+      <div><dt>📚 Teach</dt><dd><span class="fill">Complete prescribed antibiotics for confirmed group A strep.</span> Use hand hygiene and avoid sharing drinks.</dd></div>
+    </dl>
+    <figure class="uri-art"><a href="../ABSN-Study-Hub/pediatric-visuals/images/pharyngitis.webp"><img src="../ABSN-Study-Hub/pediatric-visuals/images/pharyngitis.webp" alt="Illustrated pharyngitis memory visual." loading="lazy"></a><figcaption>Study Hub original &middot; Pharyngitis memory picture (pediatric supplemental visual). <a href="../ABSN-Study-Hub/pediatric-visuals/images/pharyngitis.webp">Open full-size picture</a></figcaption></figure>
+  </div>
+  <details><summary>Why strep matters and what treatment does</summary>
+    <ul><li>Group A strep can cause rheumatic fever with heart valve injury, post-streptococcal glomerulonephritis, and peritonsillar abscess.</li><li>A rapid antigen test or throat culture confirms the diagnosis when testing is needed.</li><li>Penicillin or amoxicillin is commonly prescribed for 10 days. Appropriate alternatives depend on allergy history.</li><li>Symptoms may improve in a day or two, so reinforce finishing the prescribed course.</li></ul>
+  </details>
+  <p class="uri-source"><a href="https://www.cdc.gov/group-a-strep/hcp/clinical-guidance/strep-throat.html">CDC &middot; Strep throat clinical guidance</a></p>
+</article>
+
+<article class="uri-study" id="tonsillitis-abscess" style="--uri-accent:#e488a5">
+  <h3>🚨 Tonsillitis &amp; peritonsillar abscess</h3>
+  <p class="uri-cue">Memory cue &bull; One-sided swelling + muffled voice + drooling = airway danger.</p>
+  <p class="uri-alert"><strong>Priority nursing action</strong> &mdash; If airway compromise is suspected, stay with the patient, activate urgent airway support, keep upright and calm, keep NPO, and prepare oxygen, suction and emergency airway equipment.</p>
+  <dl class="uri-facts">
+    <div><dt>What it is</dt><dd>Tonsillitis = inflamed tonsils. An abscess is a pocket of pus next to a tonsil.</dd></div>
+    <div><dt>🔍 Recognize it</dt><dd><ul><li>Tonsillitis: red or enlarged tonsils, sore throat and possible fever.</li><li><span class="fill">Abscess: severe one-sided pain, muffled “hot potato” voice, trismus (difficulty opening mouth), uvula pushed away from the swollen side, fever and trouble swallowing.</span></li></ul></dd></div>
+    <div><dt>🩺 Nursing care</dt><dd><span class="fill">Assess airway and swallowing first. Abscess treatment commonly requires drainage, antibiotics, fluids and pain control.</span></dd></div>
+    <div><dt>📚 Teach</dt><dd>Seek immediate help if breathing or swallowing worsens. Follow the prescribed medication and follow-up plan.</dd></div>
+  </dl>
+  <details><summary>Why drooling is an emergency clue</summary><p>Inability to handle saliva suggests severe pain, swelling or impaired swallowing. Secretions may enter the airway and the swelling can obstruct airflow.</p></details>
+  <div class="uri-reference-pair">
+    <figure class="uri-art"><a href="../ABSN-Study-Hub/assets/simple-nursing/previews/1qDwxYxWiyowTYsQDES-GSj0at0_tG3n_.webp"><img src="../ABSN-Study-Hub/assets/simple-nursing/previews/1qDwxYxWiyowTYsQDES-GSj0at0_tG3n_.webp" alt="Simple Nursing original handout: Tonsillitis and Abscess." width="1400" height="1980" loading="lazy"></a><figcaption>Simple Nursing original &middot; Tonsillitis &amp; Abscess. <a href="../ABSN-Study-Hub/assets/simple-nursing/previews/1qDwxYxWiyowTYsQDES-GSj0at0_tG3n_.webp">Open full-size handout</a> &middot; <a href="https://drive.google.com/file/d/1qDwxYxWiyowTYsQDES-GSj0at0_tG3n_/view">Original PDF</a></figcaption></figure>
+    <figure class="uri-art"><a href="assets/nur198-visuals/NUR198-M04-16-airway.webp"><img src="assets/nur198-visuals/NUR198-M04-16-airway.webp" alt="Illustrated upper airway warning signs: stridor and narrowing." loading="lazy"></a><figcaption>Study Hub original &middot; Listen for airway narrowing. <a href="assets/nur198-visuals/NUR198-M04-16-airway.webp">Open full-size memory picture</a></figcaption></figure>
+  </div>
+  <p class="uri-source"><a href="https://www.merckmanuals.com/en-ca/professional/ear-nose-and-throat-disorders/oral-and-pharyngeal-disorders/peritonsillar-abscess-and-cellulitis">Merck Manual &middot; Peritonsillar abscess</a></p>
+</article>
+
+<article class="uri-study" id="laryngitis" style="--uri-accent:#edca7d">
+  <h3>🎙️ Laryngitis</h3>
+  <p class="uri-cue">Memory cue &bull; Lost voice = swollen voice box.</p>
+  <dl class="uri-facts">
+    <div><dt>What it is</dt><dd>Inflamed larynx (voice box), often caused by a viral infection.</dd></div>
+    <div><dt>🔍 Recognize it</dt><dd><span class="fill">Hoarseness or loss of voice due to swollen vocal cords.</span></dd></div>
+    <div><dt>🩺 Nursing care</dt><dd><span class="fill">Voice rest, hydration, humidified air and comfort measures.</span></dd></div>
+    <div><dt>📚 Teach</dt><dd>Avoid whispering, smoke, alcohol, excessive caffeine, throat clearing and dry air. Seek evaluation if hoarseness lasts over two weeks in an adult.</dd></div>
+  </dl>
+  <div class="uri-memory"><span aria-hidden="true">🎙️ 🛑</span><div><strong>Put the microphone down.</strong><br>Rest the voice. Text or write to communicate until the swelling improves.</div></div>
+  <p class="uri-source"><a href="https://medlineplus.gov/ency/article/001385.htm">MedlinePlus &middot; Laryngitis</a></p>
+</article>
+
+<article class="uri-study" id="uri-complications" style="--uri-accent:#e488a5">
+  <h3>⚠️ URI complications</h3>
+  <div class="uri-complications">
+    <div><strong>🚨 Airway obstruction</strong><span class="fill">Swelling narrows airway. Stridor or inability to handle secretions requires urgent help.</span></div>
+    <div><strong>Sepsis</strong><span class="fill">Life-threatening organ dysfunction from infection. Watch for changes in mentation, circulation or breathing.</span></div>
+    <div><strong>Meningitis</strong><span class="fill">Infection can spread from the sinuses. Severe headache, fever, stiff neck or photophobia requires urgent evaluation.</span></div>
+    <div><strong>Dysphagia</strong><span class="fill">Swallowing difficulty risks dehydration and aspiration.</span></div>
+    <div><strong>Orbital cellulitis</strong><span class="fill">Infection may spread to tissue around the eye. Report swelling or redness around the eye urgently.</span></div>
+    <div><strong>Rebound congestion</strong><span class="fill">Overuse of topical decongestants makes congestion return. Limit use to 3 days.</span></div>
+  </div>
+  <p class="uri-memory"><span aria-hidden="true">🛡️</span><span><strong>Prevention</strong><br>Hand hygiene, recommended immunizations, cleaner air, avoiding smoke and close contact while ill. <a class="uri-source" href="https://www.cdc.gov/respiratory-viruses/prevention/">CDC respiratory prevention</a></span></p>
+</article>
+<p class="uri-source">Matching Simple Nursing original available for tonsillitis/abscess. A matching handout for sinusitis, pharyngitis alone, or laryngitis was not located in the Study Hub collection.</p>
 </div> <!-- ===================== PRIORITIZATION ===================== -->
 <div class="card" style="--jewel:var(--topaz)" id="priority">
 <h2>Prioritization Practice ⚖️</h2>
