@@ -5,7 +5,7 @@
 .n198ctx p{margin:0;font-size:16px;color:#f4eee1}
 .n198ctx a{color:#79ddd6;text-underline-offset:.18em}
 .n198ctx .n198-crumb{overflow-wrap:break-word}
-.n198ctx .n198-crumb::before{content:"";float:right;width:min(124px,32%);height:40px} /* first line only: room for the floating round buttons */
+.n198ctx .n198-crumb::before{content:none}
 .n198ctx .n198-crumb a{display:inline-block;padding:10px 0;min-height:44px;line-height:24px;font-weight:700}
 .n198ctx .n198-mname{font-weight:800;font-size:18px;margin:2px 0 8px;overflow-wrap:break-word}
 .n198ctx .n198-row{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start}
@@ -31,7 +31,38 @@
 /* full-screen tabbed guides: the bar folds to one line so the tabs keep the screen */
 .n198ctx{flex:0 0 auto}
 .n198-fold{padding:0 14px}
-.n198-fold>summary{display:flex;align-items:center;min-height:44px;cursor:pointer;font-weight:700;color:#f4eee1;padding-right:min(124px,32%)}
+.n198-fold>summary{display:flex;align-items:center;min-height:44px;cursor:pointer;font-weight:700;color:#f4eee1}
 .n198-fold>summary::marker{color:#79ddd6}
 .n198-fold[open]{padding-bottom:12px;max-height:70vh;overflow:auto}
 @media print{.n198ctx{display:none}}
+
+/* The study controls belong to the document flow, including at browser zoom. */
+#navBtns,#skimBtn,.bar:has(> #toggle),.bar:has(> button.toggle){
+  position:static!important;inset:auto!important;z-index:auto!important;transform:none!important
+}
+.n198-study-tools{
+  box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;gap:8px;
+  width:100%;max-width:1080px;min-width:0;margin:8px auto 14px;padding:10px 12px;
+  background:#171727;border:1px solid #5b5470;border-radius:14px;color:#f4f0ff;
+  flex:0 0 auto;scroll-margin-top:12px
+}
+.n198-study-tools #navBtns{display:flex;flex-wrap:wrap;gap:8px;max-width:100%;min-width:0;margin:0!important;touch-action:auto!important;cursor:default!important}
+.n198-study-tools #navBtns .nbLabel{display:inline!important}
+.n198-study-tools #navBtns a,.n198-study-tools #navBtns button,.n198-study-tools #skimBtn,.n198-study-tools .n198-docked-quiz button{
+  display:inline-flex;align-items:center;justify-content:center;gap:.35em;min-height:44px;
+  max-width:100%;padding:8px 12px!important;white-space:normal!important;overflow-wrap:anywhere;
+  line-height:1.35!important;box-shadow:none;cursor:pointer!important;touch-action:auto!important
+}
+.n198-study-tools #skimBtn{margin:0!important;flex-wrap:wrap}
+.n198-study-tools #skimBtn .n{white-space:normal}
+.n198-study-tools .n198-docked-quiz{
+  display:flex;align-items:center;flex-wrap:wrap;gap:8px;flex:1 1 100%;min-width:0;
+  width:auto;max-width:100%;background:none;border:0;border-radius:0;box-shadow:none;
+  margin:0!important;padding:0!important
+}
+.n198-study-tools .n198-docked-quiz .tip{flex:1 1 180px;min-width:0;white-space:normal;overflow-wrap:anywhere;color:#e0d9ee}
+.n198-study-tools :focus-visible,.n198-controls-return:focus-visible{outline:3px solid #f1cf82;outline-offset:2px}
+.n198-controls-return{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;margin:14px auto;color:#ffdf9a;background:#242039;border:1px solid #74678d;border-radius:10px;font-weight:700;text-decoration:none}
+/* Prior heading padding was reserved for floating controls. */
+@media(max-width:1024px){html.n198-controls-docked header h1,html.n198-controls-docked header p,html.n198-controls-docked h1:first-of-type{padding-right:0!important}}
+@media print{.n198-study-tools,.n198-controls-return{display:none!important}}

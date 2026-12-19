@@ -97,6 +97,24 @@ table.cmp td.k{font-weight:800;white-space:nowrap}
 #disorders .uri-reference-pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin-top:14px}
 #disorders .uri-reference-pair .uri-art img{max-height:430px;object-fit:contain}
 @media(max-width:620px){#disorders .uri-body{grid-template-columns:minmax(0,1fr)}#disorders .uri-art{max-width:340px}#disorders .uri-reference-pair .uri-art{max-width:none}}
+/* Two short comparison cards, followed by first actions and visual references. */
+#hypox,#manifest{background:#161727;color:#fff;border-left-color:#c7a0e6}
+.oxygen-compare,.oxygen-visuals{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin:14px 0}
+.oxygen-card{min-width:0;border:1px solid #665c7c;border-left:5px solid var(--oxygen-accent,#77cfc5);background:#24283d;border-radius:13px;padding:16px}
+.oxygen-card h3{margin:0 0 8px!important;font-size:1.15rem!important;color:#f9e0a1}
+.oxygen-card h4{font-size:1rem;margin:12px 0 4px;color:#a8dfdc}
+.oxygen-card ul{font-size:inherit!important;line-height:1.6}
+.oxygen-action{padding:14px 16px;background:#183b3e;border:1px solid #73c9bb;border-radius:12px;margin:12px 0}
+.oxygen-action h3{margin-top:0!important;color:#b7f3e9}
+.oxygen-action ol{padding-left:22px;line-height:1.6;margin:6px 0}
+.oxygen-warning{padding:13px 15px;background:#482039;border:1px solid #d989a8;border-radius:12px;margin:12px 0}
+.oxygen-card a,.oxygen-action a,#hypox .oxygen-source a,#manifest .oxygen-source a,.oxygen-visuals a{color:#b7dced}
+.oxygen-visuals figure{margin:0;padding:10px;border:1px solid #57536b;border-radius:12px;background:#101827}
+.oxygen-visuals img{display:block;width:auto;max-width:100%;max-height:440px;height:auto;margin:auto;object-fit:contain}
+.oxygen-visuals figcaption{font-size:.86rem;color:#e1dce9;margin-top:8px}
+.oxygen-source{font-size:.86rem;color:#ccc7d9;margin-top:9px}
+#hypox details,#manifest details{border:1px solid #756b8c;border-radius:10px;background:#1c2034;padding:10px 14px;margin:10px 0}
+#hypox summary,#manifest summary{color:#f7d991;font-weight:750;cursor:pointer;min-height:32px}
 </style><style id="skimCSS">
 #skimBtn{position:fixed;left:12px;bottom:12px;z-index:9000; display:flex;align-items:center;gap:8px; background:rgba(157,92,255,.92);border:1px solid rgba(255,255,255,.45);color:#fff; border-radius:14px;padding:11px 14px;cursor:pointer; font:800 .95rem 'Segoe UI',system-ui,sans-serif; box-shadow:0 6px 20px rgba(0,0,0,.45);backdrop-filter:blur(6px); max-width:calc(100vw - 24px)}
 #skimBtn:hover{background:rgba(157,92,255,1)}
@@ -108,7 +126,7 @@ body.skimOn .skimKeep{outline:0} #skimBtn{touch-action:none;cursor:grab}
 @media print{#skimBtn{display:none}}
 </style>
 <link rel="stylesheet" href="assets/nur198-visuals/nur198-visuals.css">
-<link rel="stylesheet" href="assets/nur198-nav/context.css">
+<link rel="stylesheet" href="assets/nur198-nav/context.css?v=2">
 <script defer src="../ABSN-Study-Hub/assets/study-reviews/study-layout.js?v=1" data-absn-layout></script>
 </head>
 <body>
@@ -235,13 +253,43 @@ sub,sup{font-size:.75rem} /* keep the fixed Home/ABSN cluster from sitting on to
 </table> <p><mark>Oxygen does not fix a ventilation problem.</mark> <i>Because giving oxygen raises the saturation while the CO&#8322; keeps climbing &mdash; you have hidden your only warning sign and changed nothing about the acidosis.</i> <span class="never">Never treat a sedated, slowly breathing patient by simply turning up the oxygen and walking away.</span></p> <p><b>Both at once:</b> <span class="fill">A patient can fail both &mdash; a COPD exacerbation retains CO&#8322; <i>and</i> drops the PaO&#8322;. When both fail, ventilation is the more urgent problem, because rising CO&#8322; is what puts them to sleep and stops the breathing altogether.</span></p>
 </div> <!-- ===================== HYPOXIA VS HYPOXEMIA ===================== -->
 <div class="card" style="--jewel:var(--garnet)" id="hypox">
-<h2>Hypoxia vs Hypoxemia &mdash; blood vs tissue 🩸</h2> <h3>Hypoxemia</h3>
-<p><b>Low oxygen levels in the BLOOD.</b></p>
-<ul class="blanks"> <li><b>Usually caused by:</b> <span class="fill">a <b>lung</b> problem &mdash; V/Q mismatch, shunt, impaired diffusion, or hypoventilation. The oxygen never gets into the blood in the first place.</span></li> <li><b>Examples:</b> <span class="fill">pneumonia, pulmonary edema, pulmonary embolism, atelectasis, COPD exacerbation, ARDS, pneumothorax</span></li> <li><b>How you measure it:</b> <span class="fill">PaO&#8322; on an ABG (normal 80&ndash;100 mmHg) or SpO&#8322; by pulse oximetry (normal 95&ndash;100%)</span></li>
-</ul> <h3>Hypoxia</h3>
-<p><b>Low oxygen at the TISSUE level.</b> A patient can have normal lungs and STILL become hypoxic.</p>
-<ul class="blanks"> <li><b>Examples:</b> <span class="fill">anemia and hemorrhage (no carriers), carbon monoxide poisoning (carriers occupied), shock and heart failure (no delivery), cyanide poisoning (the cell cannot use the oxygen), severe sepsis</span></li> <li><b>How you measure it:</b> <span class="fill">You mostly cannot measure it directly &mdash; you infer it from the patient: restlessness, confusion, tachycardia, cool mottled skin, and a rising lactate. <i>That is precisely why assessment beats the monitor here.</i></span></li>
-</ul> <p><mark>Hypoxemia is a number. Hypoxia is a patient.</mark> <span class="fill">Hypoxemia almost always causes hypoxia if it is not corrected &mdash; but hypoxia can exist with a perfectly normal SpO&#8322;, and that is the trap in the question.</span></p> <p><b>The classic trap:</b> <span class="never">Never trust a pulse ox in suspected carbon monoxide poisoning &mdash; a standard SpO&#8322; reads normal or high because it cannot distinguish carboxyhemoglobin from oxyhemoglobin. Give 100% oxygen by non-rebreather based on the history, not the number.</span></p>
+<h2>Hypoxia vs hypoxemia 🩸</h2>
+<p><mark>Hypox<strong>emia</strong> = blood. Hypoxia = tissues.</mark> Either can be serious. Tissue oxygen deprivation can occur with a normal pulse ox.</p>
+<div class="oxygen-compare">
+  <article class="oxygen-card" style="--oxygen-accent:#8fbaf1">
+    <h3>🩸 Hypoxemia</h3>
+    <p><b>Too little oxygen in arterial blood.</b></p>
+    <h4>🔍 Recognize it</h4>
+    <ul><li><span class="fill">Low PaO₂ on an arterial blood gas (ABG).</span></li><li>Low SpO₂ often accompanies it.</li><li>Possible shortness of breath, fast breathing, fast heart rate or restlessness.</li></ul>
+    <h4>What causes it?</h4>
+    <p>Pneumonia, pulmonary edema, pulmonary embolism, atelectasis, COPD, ARDS, pneumothorax or inadequate ventilation.</p>
+    <h4>🩺 Nursing interventions</h4>
+    <ul><li>Assess airway, breathing effort, SpO₂ and mental status.</li><li>Position upright if tolerated; administer oxygen to the prescribed or emergency target.</li><li>Support ventilation when breathing is inadequate and treat the cause.</li></ul>
+    <p><b>Reference values:</b> PaO₂ commonly 80–100 mmHg in a healthy adult at sea level. SpO₂ commonly 95–100%; treatment targets may differ.</p>
+  </article>
+  <article class="oxygen-card" style="--oxygen-accent:#e39aa9">
+    <h3>🧠 Hypoxia</h3>
+    <p><b>Too little oxygen reaching or being used by tissues.</b></p>
+    <h4>🔍 Recognize it</h4>
+    <ul><li><span class="fill">Restlessness, altered mental status, fast heart rate or respiratory distress.</span></li><li>Cool or mottled skin, poor perfusion, or elevated lactate may indicate impaired delivery.</li><li><b>SpO₂ may be normal.</b></li></ul>
+    <h4>What causes it?</h4>
+    <p>Hypoxemia, anemia, hemorrhage, shock, heart failure, carbon monoxide poisoning, severe sepsis or impaired cellular oxygen use (e.g., cyanide).</p>
+    <h4>🩺 Nursing interventions</h4>
+    <ul><li>Assess airway, breathing, circulation, mental status and perfusion.</li><li>Support oxygenation and ventilation as indicated.</li><li>Identify and treat the cause: control bleeding, restore circulation, or prepare prescribed therapy for anemia or poisoning.</li></ul>
+  </article>
+</div>
+<div class="oxygen-action">
+  <h3>🎯 NCLEX examples</h3>
+  <p><b>Pneumonia, SpO₂ 84%</b> &rarr; suspect hypoxemia and assess for tissue hypoxia.</p>
+  <p><b>Severe anemia, SpO₂ 98%</b> &rarr; oxygen saturation may look reassuring even when there is too little hemoglobin to deliver adequate oxygen.</p>
+  <details><summary>Why this happens</summary><p>SpO₂ estimates the proportion of hemoglobin carrying oxygen. Oxygen delivery also depends on how much hemoglobin exists and how well blood reaches the tissues. Low oxygen tension can cause tissue hypoxia; low hemoglobin, poor perfusion and impaired cellular oxygen use can also cause it.</p></details>
+</div>
+<p class="oxygen-warning"><strong>🚨 Carbon monoxide:</strong> a standard pulse oximeter can report a falsely reassuring saturation. In suspected exposure, activate emergency care, give high-concentration oxygen per protocol and obtain co-oximetry as indicated.</p>
+<div class="oxygen-visuals">
+  <figure><a href="../ABSN-Study-Hub/img/simplenursing/sn-006-hypoxia-o2-devices.webp"><img src="../ABSN-Study-Hub/img/simplenursing/sn-006-hypoxia-o2-devices.webp" alt="Simple Nursing original hypoxia and oxygen delivery devices handout" loading="lazy"></a><figcaption>Simple Nursing original &middot; Hypoxia &amp; O₂ devices. <a href="../ABSN-Study-Hub/img/simplenursing/sn-006-hypoxia-o2-devices.webp">Open full-size handout</a> &middot; <a href="https://drive.google.com/file/d/10-QCal84vsT7fef4dAGHTrnKsNr_ouNK/view">Original PDF</a></figcaption></figure>
+  <figure><a href="assets/nur198-visuals/NUR198-M04-Breathing-Three-Jobs.webp"><img src="assets/nur198-visuals/NUR198-M04-Breathing-Three-Jobs.webp" alt="Illustrated memory visual of breathing, blood oxygen and tissue oxygen delivery" loading="lazy"></a><figcaption>Study Hub original &middot; Breathing's three jobs. <a href="assets/nur198-visuals/NUR198-M04-Breathing-Three-Jobs.webp">Open full-size memory picture</a></figcaption></figure>
+</div>
+<p class="oxygen-source"><a href="#manifest">Next: manifestations and immediate nursing interventions</a> &middot; <a href="https://www.ncbi.nlm.nih.gov/books/NBK482316/">Hypoxia and Hypoxemia</a> &middot; <a href="https://www.cdc.gov/carbon-monoxide/hcp/clinical-guidance/">CDC carbon monoxide guidance</a></p>
 </div> <!-- ===================== NCLEX CLINICAL JUDGMENT THINKING ===================== -->
 <div class="card" style="--jewel:var(--amethyst)" id="judgment">
 <h2>NCLEX Clinical Judgment Thinking 🧠</h2>
@@ -256,15 +304,27 @@ sub,sup{font-size:.75rem} /* keep the fixed Home/ABSN cluster from sitting on to
 </table> <p><b>Framework habit:</b> <span class="fill">Recognize cues &rarr; analyze which of the four broke &rarr; prioritize the airway &rarr; take one action &rarr; re-assess the same finding that alarmed you. That last step is the one students skip, and it is worth points on every next-gen item.</span></p>
 </div> <!-- ===================== MANIFESTATIONS OF HYPOXIA ===================== -->
 <div class="card" style="--jewel:var(--ruby)" id="manifest">
-<h2>Manifestations of Hypoxia 🚨</h2> <table class="cmp">
-<thead><tr><th></th><th>Early signs &mdash; act HERE</th><th>Late signs &mdash; already in trouble</th></tr></thead>
-<tbody>
-<tr><td class="k">Findings</td><td><span class="fill">Restlessness &middot; anxiety &middot; irritability &middot; tachypnea &middot; tachycardia &middot; mild hypertension &middot; pallor &middot; dyspnea on exertion</span></td><td><span class="fill">Confusion &rarr; somnolence &rarr; unresponsive &middot; bradycardia &middot; hypotension &middot; dysrhythmias &middot; cyanosis &middot; cool clammy skin</span></td></tr>
-<tr><td class="k">What it means</td><td><span class="fill">Compensation is working &mdash; the body is buying you time. This is where an intervention still prevents everything else.</span></td><td><span class="fill">Compensation has FAILED. The patient is decompensating and needs rescue, not assessment.</span></td></tr>
-</tbody>
-</table> <p><mark>Cyanosis and bradycardia are LATE. Restlessness is the first thing you get.</mark></p> <h3>Why Does the Body Respond This Way?</h3>
-<ul class="blanks"> <li><b>Tachycardia &mdash; why?</b> <span class="fill">Cardiac output = heart rate &times; stroke volume. If each unit of blood carries less oxygen, the only compensation left is to circulate it faster. <i>The heart is trying to make up in speed what the blood lost in content.</i></span></li> <li><b>Tachypnea &mdash; why?</b> <span class="fill">Chemoreceptors detect the falling oxygen and rising CO&#8322; and drive the rate up to blow off CO&#8322; and pull in more oxygen. <i>It is compensation &mdash; which means it will fail when the patient tires, and the rate will fall right before they arrest.</i></span></li> <li><b>Restlessness &mdash; why?</b> <span class="fill">The brain uses about 20% of the body's oxygen and has almost no reserve, so cerebral hypoxia announces itself first &mdash; as restlessness, anxiety, and irritability. <i>The "agitated, uncooperative" patient at 3 a.m. is hypoxic until you have proven otherwise.</i></span></li>
-</ul> <p><span class="never">Never sedate a newly restless patient before you have assessed their oxygenation. Sedating hypoxia removes the drive to breathe and turns an early sign into an arrest.</span></p>
+<h2>Manifestations &amp; nursing interventions 🚨</h2>
+<p><mark>Recognize changes early. Assess and intervene before respiratory failure.</mark> Signs can overlap and may appear in a different order.</p>
+<div class="oxygen-compare">
+  <article class="oxygen-card" style="--oxygen-accent:#edc77a">
+    <h3>⚠️ Early warning signs</h3>
+    <ul><li><span class="fill">Restlessness, anxiety or new irritability</span></li><li>Increased respiratory rate or work of breathing</li><li>Increased heart rate, possible mild hypertension</li><li>Dyspnea or pallor</li></ul>
+    <p><b>Action:</b> assess immediately. Check airway, breathing, mental status, oxygenation and vital trends.</p>
+  </article>
+  <article class="oxygen-card" style="--oxygen-accent:#e88ea9">
+    <h3>🚨 Severe or late signs</h3>
+    <ul><li><span class="fill">Worsening confusion, drowsiness or decreased consciousness</span></li><li>Cyanosis, hypotension or bradycardia</li><li>Dysrhythmias, cool clammy skin</li><li>Exhaustion, shallow/ineffective breathing</li></ul>
+    <p><b>Action:</b> activate emergency assistance, support airway, breathing and circulation, and provide oxygen/ventilation as indicated.</p>
+  </article>
+</div>
+<div class="oxygen-action">
+  <h3>🩺 Nursing interventions &mdash; in order of assessment and response</h3>
+  <ol><li><b>Assess ABCs.</b> Stay with a deteriorating patient. Assess airway patency, breath sounds, effort, SpO₂, mental status and circulation.</li><li><b>Position and support.</b> Elevate head of bed when appropriate. Clear secretions if indicated and administer oxygen according to protocol or orders.</li><li><b>Escalate promptly.</b> Call rapid response for new severe distress, deteriorating consciousness or inadequate oxygenation/ventilation. Assist ventilation if needed.</li><li><b>Address the cause.</b> Collaborate with respiratory therapy and the provider. Obtain indicated testing and administer prescribed treatments.</li><li><b>Reassess.</b> Respiratory rate and effort, SpO₂, mental status, breath sounds and perfusion. Document the response.</li></ol>
+</div>
+<details><summary>Why these signs occur</summary><ul class="blanks"><li><b>Tachycardia:</b> <span class="fill">the heart may beat faster to help preserve oxygen delivery (cardiac output = heart rate × stroke volume).</span></li><li><b>Tachypnea:</b> <span class="fill">respiratory chemoreceptors can increase breathing during hypoxemia or elevated CO₂. Fatigue or ventilatory failure may later reduce effort.</span></li><li><b>Restlessness:</b> <span class="fill">the brain is sensitive to reduced oxygen delivery, and behavior or attention may change.</span></li></ul></details>
+<p class="oxygen-warning"><strong>NCLEX clue:</strong> New agitation or restlessness may signal hypoxia. Assess oxygenation and ventilation before assuming anxiety or administering a sedative.</p>
+<p class="oxygen-source"><a href="https://www.ncbi.nlm.nih.gov/books/NBK591819/">Open RN &middot; Oxygenation and nursing interventions</a></p>
 </div> <!-- ===================== WORK OF BREATHING ===================== -->
 <div class="card" style="--jewel:var(--sapphire)" id="wob">
 <h2>Work of Breathing &mdash; Restrictive vs Obstructive 💪</h2> <table class="cmp">
@@ -580,5 +640,5 @@ sub,sup{font-size:.75rem} /* keep the fixed Home/ABSN cluster from sitting on to
 </script>
 <script src="assets/nur198-visuals/open-hash.js"></script>
 <!-- n198ctx-end --><div class="n198ctx n198-foot" role="navigation" aria-label="Previous and next lesson"><a class="n198-prev" href="NUR198%20Exam%202%20Study%20Guide.html"><span>&larr; Previous lesson</span>Exam 2 Study Guide — Respiratory</a><a class="n198-up" href="NUR198%20Study%20Hub.html#m4"><span>Back to</span>Module 4 on the Study Hub</a><a class="n198-next" href="NUR198%20Respiratory%20I%20Guided%20Notes.html"><span>Next lesson &rarr;</span>Respiratory I Guided Notes (the course)</a></div><script>if(window.top!==window.self)document.currentScript.previousElementSibling.remove()</script><!-- /n198ctx-end -->
-<script src="assets/nur198-nav/context.js"></script>
+<script src="assets/nur198-nav/context.js?v=2"></script>
 </body></html>
